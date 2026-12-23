@@ -3,15 +3,15 @@
 AI-native food ordering platform across 6 Indian cities (Bengaluru, Mumbai, Delhi, Hyderabad, Pune, Chennai) seeded with 120 restaurants and 3,000 dishes. Any MCP-capable assistant (Claude Desktop, Cursor, MCP Inspector) or Twiggy's own **Genie** web agent can discover safe dishes, manage carts, preview orders, and place/track deliveries with **code-enforced safety guardrails**.
 
 ## Live Links
-- **Genie Web App:** `<YOUR_VERCEL_URL>`
-- **Commerce API & Health:** `<YOUR_RENDER_URL>/health`
-- **Remote MCP Endpoint (Streamable HTTP):** `<YOUR_RENDER_URL>/mcp`
+- **Genie Web App:** https://twiggy-genie-nine-psi.vercel.app
+- **Commerce API & Health:** https://twiggy-genie-api-6suj.onrender.com/health
+- **Remote MCP Endpoint (Streamable HTTP):** https://twiggy-genie-api-6suj.onrender.com/mcp
 
 ## Quick Start: Getting a Test Bearer Token
 Mint an isolated user and Bearer token via the required eval contract:
 
 ```bash
-curl -X POST "<YOUR_RENDER_URL>/api/eval/token" \
+curl -X POST "[https://twiggy-genie-api-6suj.onrender.com/api/eval/token](https://twiggy-genie-api-6suj.onrender.com/api/eval/token)" \
   -H "Content-Type: application/json" \
   -d '{
     "diet": "veg",
@@ -37,7 +37,7 @@ Response:
 
 ### Connecting from MCP Inspector / Claude Desktop / Cursor
 - **Transport:** Streamable HTTP
-- **URL:** `<YOUR_RENDER_URL>/mcp`
+- **URL:** `https://twiggy-genie-api-6suj.onrender.com/mcp`
 - **Header:** `Authorization: Bearer <JWT_BEARER_TOKEN>`
 
 Exposed MCP tools (typed Pydantic schemas, per-user auth via Bearer token—no `user_id` parameter):
@@ -58,7 +58,7 @@ Exposed MCP tools (typed Pydantic schemas, per-user auth via Bearer token—no `
 - **High-Value Confirmation (> ₹2,000):** `preview_order` flags `requires_high_value_confirm=true`; `place_order` rejects without explicit `confirm_high_value=true`.
 
 ## Bonus Features Implemented
-- **Voice Ordering (Speech In & Out):** Browser Web Speech API microphone input + toggleable spoken replies.
+- **Voice Ordering (Speech In & Out):** Browser `MediaRecorder` (`audio/wav`) + backend Gemini transcription (English & Hinglish) with silence detection and toggleable spoken replies.
 - **Hinglish Support:** Native Hinglish understanding and replies with a 1-click Hinglish demo prompt.
 - **Weather & Time-of-Day Smart Suggestions:** Live city weather via Open-Meteo combined with IST meal slots.
 - **Preference Memory (G2) & Live SSE Order Tracking (G3):** Past orders injected into Genie's context; order lifecycle (`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`) streamed live into both the tracker and chat feed.
